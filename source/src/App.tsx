@@ -117,11 +117,11 @@ function Publications() {
     setTimeout(() => setDone(''), 2500);
   };
   return <section id="publications"><div className="wrap">
-    <Reveal className="head"><h2><b>03</b>Research preprints</h2><p>Single-author preprints. Neither is peer reviewed yet.</p></Reveal>
+    <Reveal className="head"><h2><b>03</b>Research preprints</h2><p>Single-author preprints on Zenodo.</p></Reveal>
     <ul className="pubs">{publications.map(p => <li key={p.id}>
       <div className="when"><time dateTime={p.iso}>{p.date}</time><span>Preprint</span></div>
       <div><h3>{p.title}</h3>
-        <p className="by">Muhammad Azfar Fawwad. Zenodo. {p.field}. Preprint, not peer reviewed.</p>
+        <p className="by">Muhammad Azfar Fawwad. Zenodo. {p.field}. Preprint.</p>
         <p className="doi">DOI <a href={'https://doi.org/' + p.doi} target="_blank" rel="noreferrer">{p.doi}</a></p>
         <div className="row"><a className="btn small primary" href={'https://doi.org/' + p.doi} target="_blank" rel="noreferrer">Read preprint ↗</a><a className="btn small" href={'#/project/' + p.id}>Project summary</a><button className="btn small" onClick={() => cite(p)}>{done === p.id ? 'Citation copied' : 'Copy citation'}</button></div>
       </div></li>)}</ul>

@@ -102,7 +102,7 @@ const timeline = [
   { y: '2019–2021', t: 'Cambridge O Levels', s: 'Practical Schooling System', d: 'A* in Mathematics, Computer Science and English. A in Physics, Chemistry, Urdu, Islamiyat and Pakistan Studies.' },
   { y: '2021–2023', t: 'Cambridge A Levels', s: 'Whales College and private candidate', d: 'Mathematics A*, Physics A, Chemistry A.' },
   { y: '2022–2023', t: 'Private tutor', s: 'Freelance, June to January', d: 'Taught O and A Level Mathematics, Physics and Computer Science with individual lesson plans.' },
-  { y: '2023–2027', t: 'BE Mechanical Engineering', s: 'NED University of Engineering and Technology', d: 'CGPA 3.408 / 4.00. Graduation expected October 2027. Coursework includes plant studies at Ghandhara Tyre and Rubber.' },
+  { y: '2023–2027', t: 'BE Mechanical Engineering', s: 'NED University of Engineering and Technology', d: 'CGPA 3.408 / 4.00 (through the 7th semester). Graduation expected October 2027. Coursework includes plant studies at Ghandhara Tyre and Rubber.' },
   { y: '2024', t: 'Sales Associate and AI short course', s: 'E.E.S.S Solutions; NED University', d: 'Handled enquiries from international clients (April to May). Completed an AI short course (August to November).' },
   { y: 'Now', t: 'Research and final-year project', s: 'Preprints on Zenodo', d: 'Gurney flap aerodynamics, composite spar design and PCM thermal storage.' },
 ];
@@ -121,7 +121,7 @@ function Publications() {
     <ul className="pubs">{publications.map(p => <li key={p.id}>
       <div className="when"><time dateTime={p.iso}>{p.date}</time><span>Preprint</span></div>
       <div><h3>{p.title}</h3>
-        <p className="by">Muhammad Azfar Fawwad. Zenodo. {p.field}. Submitted to a journal, under review.</p>
+        <p className="by">Muhammad Azfar Fawwad. Zenodo. {p.field}. Preprint, not peer reviewed.</p>
         <p className="doi">DOI <a href={'https://doi.org/' + p.doi} target="_blank" rel="noreferrer">{p.doi}</a></p>
         <div className="row"><a className="btn small primary" href={'https://doi.org/' + p.doi} target="_blank" rel="noreferrer">Read preprint ↗</a><a className="btn small" href={'#/project/' + p.id}>Project summary</a><button className="btn small" onClick={() => cite(p)}>{done === p.id ? 'Citation copied' : 'Copy citation'}</button></div>
       </div></li>)}</ul>

@@ -13,7 +13,7 @@ export type Sec = { h: string; p?: string[]; list?: string[]; eq?: string[]; tab
 export type Major = { id: string; n: string; title: string; field: string; status: string; intro: string; problem: string; method: string; findings: string[]; tools: string[]; fig: Fig; doi?: string; full: string; sections: Sec[] };
 
 export const majors: Major[] = [
-{ id: 'gurney', n: '01', title: 'Aerodynamic analysis of Gurney flaps', field: 'Aerodynamics, CFD', status: 'Preprint on Zenodo, journal review',
+{ id: 'gurney', n: '01', title: 'Aerodynamic analysis of Gurney flaps', field: 'Aerodynamics, CFD', status: 'Preprint on Zenodo',
  full: 'Gurney flap lift increment and boundary-layer scaling',
  doi: 'https://doi.org/10.5281/zenodo.25782467',
  intro: 'A Gurney flap is a short plate at the trailing edge of an aerofoil. I tested whether the boundary-layer thickness there predicts how much lift the plate adds as Reynolds number changes.',
@@ -37,7 +37,7 @@ export const majors: Major[] = [
  { h: 'Conclusions and next steps', p: ['For large flaps, chord predicts the Reynolds number dependence of the lift increment better than boundary-layer thickness. The small-flap question stays open. Useful next steps are a repeat of the frozen test with a second turbulence model and validation at more than one Reynolds number.'] },
  { h: 'Key references', list: ['Liebeck, R. H. (1978). Design of subsonic airfoils for high lift.', 'Giguère, P., Dumas, G., Lemay, J. (1997). AIAA Journal 35(12). doi 10.2514/2.49', 'Li, Y., Wang, J., Zhang, P. (2003). Experimental investigation of lift enhancement on a NACA0012 airfoil using plate/serrated Gurney flaps. Acta Aeronautica et Astronautica Sinica 24(2).', 'Liu, T., Montefort, J. (2007). Thin-airfoil theoretical interpretation for Gurney flap lift enhancement.', 'Griffin, K. P., Fu, L., Moin, P. (2021). Boundary layer thickness in nonequilibrium flows.'] },
  ] },
-{ id: 'spar', n: '02', title: 'Composite UAV wing spar structural analysis', field: 'Structures, FEA', status: 'Preprint on Zenodo, journal review',
+{ id: 'spar', n: '02', title: 'Composite UAV wing spar structural analysis', field: 'Structures, FEA', status: 'Preprint on Zenodo',
  full: 'Minimum-mass composite tubular spar for a small UAV wing',
  doi: 'https://doi.org/10.5281/zenodo.25782309',
  intro: 'I searched for the lightest round tube spar for a 2 kg UAV, then asked how far that optimum can be trusted when material properties scatter.',

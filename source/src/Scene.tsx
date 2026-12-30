@@ -107,6 +107,8 @@ function World({ still, narrow, low, dim }: { still: boolean; narrow: boolean; l
     const k = still ? 1 : 1 - Math.exp(-Math.min(dt, .05) * 3.2), L = THREE.MathUtils.lerp, c = cur.current;
     const mix = (x: number[], y: number[]) => new THREE.Vector3(...x).lerp(new THREE.Vector3(...y), f);
     const pos = mix(a.p, b.p), tgt = mix(a.t, b.t);
+    // On squarer windows the aircraft would sit behind the hero text, so move it right and back
+    const asp = innerWidth / innerHeight; if (!narrow && s < 1 && asp < 1.6) { const d = Math.min(3, (1.6 - asp) * 6) * (1 - s); tgt.x -= d; pos.x -= d; pos.sub(tgt).multiplyScalar(1 + d * .1).add(tgt); }
     if (narrow) { tgt.x = tgt.x * .15; const drop = s < .5 ? 2.3 : 0; tgt.y -= drop; pos.y -= drop; pos.sub(tgt).multiplyScalar(s < .5 ? 2.2 : 1.55).add(tgt); }
     if (!still) { pos.x += mouse.current[0] * .9; pos.y -= mouse.current[1] * .6; }
     c.p.lerp(pos, k); c.t.lerp(tgt, k);

@@ -118,3 +118,4 @@ header nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction
 .grid{grid-template-columns:repeat(2,1fr)}.case aside{display:none}.case section{padding:20px 16px}}
 @media(max-width:560px){.grid,.skills,.pn{grid-template-columns:1fr}.card.wide{grid-column:auto;flex-direction:column}.card.wide .thumb{width:100%}.card.wide .thumb svg{height:110px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}.bar{grid-template-columns:66px 1fr 74px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:901px){.skills{grid-template-columns:repeat(3,minmax(0,1fr))}}

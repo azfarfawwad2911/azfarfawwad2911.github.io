@@ -56,7 +56,7 @@ function Home() {
       <h1>Muhammad Azfar Fawwad</h1>
       <p className="role">Mechanical Engineering<span>Aerodynamics • Computational Mechanics • Aerospace</span></p>
       <p>I study Mechanical Engineering at NED University in Karachi. I use CFD and finite element analysis on aerodynamic, structural and thermal problems, and have written two single-author preprints.</p>
-      <p className="seeking">I am seeking a funded research Master’s in aerospace engineering or a close field, starting in 2028.</p>
+      <p className="seeking">I am seeking a funded research Master’s in aerospace engineering or a close field, starting in autumn 2027 or in 2028.</p>
       <div className="row"><button className="btn primary" onClick={() => go('featured')}>Explore My Work ↗</button><CV /></div>
     </motion.div>
   </div>
@@ -143,14 +143,14 @@ function About() {
       </Reveal>
       <Reveal>
         <p>My two papers look at those two sides. One asks which length scale controls the lift a Gurney flap adds. The other asks how light a UAV spar can be before twist, and material scatter, stop it. My final-year project moves from airflow to heat transfer.</p>
-        <p>I am seeking a funded, research-based Master’s in aerospace engineering or a close field for 2028.</p>
+        <p>I am seeking a funded, research-based Master’s in aerospace engineering or a close field, starting in autumn 2027 or in 2028.</p>
       </Reveal>
     </div>
     <Reveal><h3 className="sub">Technical skills and software</h3><div className="skills">{skills.map(([ic, n, d, p]) => { const inner = <><i aria-hidden="true">{ic}</i><div><strong>{n}</strong><span>{d}</span></div></>; return p ? <a key={n} href={'#/project/' + p}>{inner}</a> : <div key={n}>{inner}</div>; })}</div></Reveal>
     <Reveal className="timeline"><h3 className="sub">Education and background</h3><ol>{timeline.map((e, i) => <li key={e.t} className={t === i ? 'on' : ''}><button aria-expanded={t === i} onClick={() => setT(i)}><time>{e.y}</time><strong>{e.t}</strong></button>{t === i && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}><p><em>{e.s}</em>{e.d}</p></motion.div>}</li>)}</ol></Reveal>
     <Reveal><h3 className="sub">Research interests</h3><p>Aerospace engineering, computational fluid dynamics, aerodynamics, computational mechanics, composite structures, finite element analysis, thermal engineering, energy storage and artificial intelligence in engineering.</p>
       <h3 className="sub">Languages</h3><p>English, Urdu, and German (Language I and II completed at NED).</p>
-      <h3 className="sub">Academic CV</h3><p>One page: education, preprints, final-year project, experience and skills.</p><CV className="btn primary" /></Reveal>
+      <h3 className="sub">Academic CV</h3><p>Two pages: education, research, preprints, team projects, skills and experience.</p><CV className="btn primary" /></Reveal>
   </div></section>;
 }
 
@@ -206,16 +206,31 @@ function Project({ id, zoom }: { id: string; zoom: (f: Fig) => void }) {
   </main>;
 }
 
+/* Open stretches of page between sections, where the aircraft behind takes over the screen. */
+const stops = {
+  wing: ['Outside', 'Engine and wing', 'The bright strip at the trailing edge marks where a Gurney flap would sit. My first preprint asks what sets the lift it adds. Strip not to scale.', 'Drag to orbit'],
+  cabin: ['Through the window', 'Inside the cabin', 'Keep scrolling to walk forward between the seats. The wing outside the windows is the same model you just passed.', 'Drag to look around'],
+  cockpit: ['Past the front door', 'The flight deck', 'The horizon on the displays follows your view. The displays are drawn for illustration and copy no real aircraft.', 'Drag to look around'],
+} as const;
+type Lamp = { on: boolean; flip: () => void };
+function Tour({ at, next, lamp }: { at: keyof typeof stops; next: string; lamp: Lamp }) {
+  if (!webgl || still) return null;
+  const [k, t, d, hint] = stops[at];
+  return <section id={'tour-' + at} className="tour" aria-label={t}><div className="cap"><p className="meta">{k}</p><h2>{t}</h2><p>{d}</p>
+    <div className="row">{at !== 'wing' && <button className="btn small" aria-pressed={!lamp.on} onClick={lamp.flip}>{lamp.on ? 'Dim the lights' : 'Lights on'}</button>}<button className="btn small" onClick={() => go(next)}>Skip</button><span className="hint">{hint}</span></div></div></section>;
+}
+
 export default function App() {
-  const route = useRoute(), [zoomed, setZ] = useState<Fig | null>(null);
+  const route = useRoute(), [zoomed, setZ] = useState<Fig | null>(null), [on, setOn] = useState(true);
+  const lamp = { on, flip: () => setOn(!on) };
   useEffect(() => { document.title = route ? `${works.find(w => w.id === route)?.t ?? 'Project'} | Azfar Fawwad` : 'Muhammad Azfar Fawwad | Mechanical Engineering'; if (!route && resume) { const id = resume; resume = null; setTimeout(() => document.getElementById(id)?.scrollIntoView(), 60); } }, [route]);
   return <MotionConfig reducedMotion="user">
     <a className="skip" href="#content" onClick={e => { e.preventDefault(); document.getElementById('content')?.focus(); }}>Skip to content</a>
-    <div className="bg" aria-hidden="true">{webgl ? <Safe><Suspense fallback={null}><Scene still={still} dim={!!route} /></Suspense></Safe> : <div className="fallback"><Art k="foil" /></div>}</div>
+    <div className="bg" aria-hidden="true">{webgl ? <Safe><Suspense fallback={null}><Scene still={still} dim={!!route} lights={on} /></Suspense></Safe> : <div className="fallback"><Art k="foil" /></div>}</div>
     <Header page={!!route} />
     <div id="content" tabIndex={-1}>
       <motion.div key={route ?? 'home'} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .45 }}>
-        {route ? <Project id={route} zoom={setZ} /> : <><Home /><Featured zoom={setZ} /><Publications /><AllWork /><About /><Contact /></>}
+        {route ? <Project id={route} zoom={setZ} /> : <><Home /><Tour at="wing" next="featured" lamp={lamp} /><Featured zoom={setZ} /><Tour at="cabin" next="publications" lamp={lamp} /><Publications /><Tour at="cockpit" next="work" lamp={lamp} /><AllWork /><About /><Contact /></>}
       </motion.div>
     </div>
     <AnimatePresence>{zoomed && <Lightbox f={zoomed} close={() => setZ(null)} />}</AnimatePresence>

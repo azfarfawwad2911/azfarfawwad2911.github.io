@@ -1,6 +1,6 @@
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
-import cv from './assets/cv.pdf';
+const cv = './cv.pdf'; // fixed address: a hashed name breaks the link in tabs opened before an update
 import { cats, EMAIL, GITHUB, LINKEDIN, majors, ORCID, publications, works, type Fig, type Major, type Work } from './data';
 import { Art, Pcm, Widget } from './widgets';
 const Scene = lazy(() => import('./Scene'));

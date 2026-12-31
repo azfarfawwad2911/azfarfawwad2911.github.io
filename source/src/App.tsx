@@ -99,8 +99,8 @@ function AllWork() {
 }
 
 const timeline = [
-  { y: '2019–2021', t: 'Cambridge O Levels', s: 'Practical Schooling System', d: 'A* in Mathematics, Computer Science and English. A in Physics, Chemistry, Urdu, Islamiyat and Pakistan Studies.' },
-  { y: '2021–2023', t: 'Cambridge A Levels', s: 'Whales College and private candidate', d: 'Mathematics A*, Physics A, Chemistry A.' },
+  { y: '2019–2021', t: 'Cambridge O Levels', s: 'Practical Schooling System', d: 'Eight subjects, including Mathematics, Physics, Chemistry, Computer Science and English.' },
+  { y: '2021–2023', t: 'Cambridge A Levels', s: 'Whales College and private candidate', d: 'Mathematics, Physics and Chemistry.' },
   { y: '2022–2023', t: 'Private tutor', s: 'Freelance, June to January', d: 'Taught O and A Level Mathematics, Physics and Computer Science with individual lesson plans.' },
   { y: '2023–2027', t: 'BE Mechanical Engineering', s: 'NED University of Engineering and Technology', d: 'CGPA 3.408 / 4.00 (through the 7th semester). Graduation expected October 2027. Coursework includes plant studies at Ghandhara Tyre and Rubber.' },
   { y: '2024', t: 'Sales Associate and AI short course', s: 'E.E.S.S Solutions; NED University', d: 'Handled enquiries from international clients (April to May). Completed an AI short course (August to November).' },
